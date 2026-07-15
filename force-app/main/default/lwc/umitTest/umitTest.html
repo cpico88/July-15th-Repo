@@ -1,0 +1,43 @@
+<template>
+    <div>
+        <template lwc:if={isStory}>
+            <copadoquality-start-user-story-functional-review record-id={recordId}> </copadoquality-start-user-story-functional-review>
+            <copado-related-list
+            record-id={recordId}
+            related-list="copadoquality__Functional_Review_Session__c"
+            fieldset="copadoquality__RelatedList"
+            relationship-field={relationshipField}
+            order-by="Id ASC NULLS LAST, CreatedDate"
+            record-size="50"
+            height="auto"
+            hide-checkbox-column
+            hide-new-action
+            hide-footer
+            onretrievedrows={handleRetrievedRows}>
+            <span slot="buttonActions">
+                <lightning-button
+                    label={label.START_REVIEW}
+                    title={label.START_REVIEW}
+                    onclick={handleStartReviewModal}
+                ></lightning-button>
+            </span>
+
+        </copado-related-list>
+        </template>
+        <template lwc:else>
+            <copado-related-list
+            record-id={recordId}
+            related-list="copadoquality__Functional_Review__c"
+            fieldset="copadoquality__RelatedList"
+            relationship-field={relationshipField}
+            order-by="Id ASC NULLS LAST, CreatedDate"
+            record-size="20"
+            height="auto"
+            hide-checkbox-column
+            hide-footer
+            onretrievedrows={handleRetrievedRows}>
+        </copado-related-list>
+        </template>
+        
+    </div>
+</template>
